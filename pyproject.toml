@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wonderkid-forge"
+version = "1.0.0"
+description = "Multi-platform open-source wonderkid repo hunter (GitHub Star-Graph, Hugging Face, Show HN, ArXiv), zero-cash Scrapling+Trafilatura extractor, Potion-8M CPU semantic router, and automated AST/license fusion ledger."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Alp Albayrak"}
+]
+dependencies = [
+  "httpx>=0.27.0",
+  "trafilatura>=2.0.0",
+]
+
+[project.optional-dependencies]
+full = [
+  "model2vec>=0.3.0",
+  "scrapling>=0.2.0",
+  "huggingface_hub>=0.25.0",
+  "rich>=13.0.0",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+wonderkid = "wonderkid_forge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wonderkid_forge*"]
